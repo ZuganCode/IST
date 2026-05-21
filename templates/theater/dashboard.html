@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Добро пожаловать, {{ user.username }}!</h1>
+    <p>Роль: <strong>{{ current_user_role }}</strong></p>
+    <p>Сегодня: {{ today|date:"d.m.Y" }}</p>
+    <div class="stats">
+        {% if shift_sales is not None %}
+        <div class="stat">
+            <span>Продаж за смену</span>
+            <strong>{{ shift_sales }}</strong>
+        </div>
+        {% endif %}
+        <div class="stat">
+            <span>Быстрый доступ</span>
+            <a href="{% url 'theater:schedule' %}" class="btn">Расписание</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

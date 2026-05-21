@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Редактирование зала{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="toolbar">
+        <h1>{{ hall.name }}</h1>
+        <a href="{% url 'theater:hall_list' %}" class="btn btn-secondary">К списку залов</a>
+    </div>
+    <p class="hint">Всего мест: <strong>{{ total_seats }}</strong></p>
+
+    <section style="margin-bottom:2rem">
+        <h2>Сведения о зале</h2>
+        <form method="post" class="form-grid" style="max-width:420px">
+            {% csrf_token %}
+            <input type="hidden" name="save_hall" value="1">
+            {{ name_form.as_p }}
+            <button type="submit" class="btn">Сохранить название</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Места по рядам</h2>
+        <p class="hint">Укажите количество мест в каждом ряду. Уменьшить число мест можно только если на удаляемые места нет проданных билетов.</p>
+
+        <form method="post" id="hall-layout-form">
+            {% csrf_token %}
+            <input type="hidden" name="save_layout" value="1">
+
+            <table>
+                <thead>
+                <tr><th>Ряд</th><th>Количество мест</th><th></th></tr>
+                </thead>
+                <tbody>
+                {% for item in row_fields %}
+                <tr>
+                    <td>Ряд {{ item.number }}</td>
+                    <td>{{ item.field }}</td>
+                    <td></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">Ряды не заданы. Добавьте первый ряд ниже.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="form-grid" style="max-width:420px;margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e5e7eb">
+                <h3 style="margin:0">Добавить ряд</h3>
+                {{ layout_form.add_row_seats.label_tag }}
+                {{ layout_form.add_row_seats }}
+                {% if layout_form.add_row_seats.help_text %}
+                <small>{{ layout_form.add_row_seats.help_text }}</small>
+                {% endif %}
+            </div>
+
+            <div class="actions" style="margin-top:1rem">
+                <button type="submit" class="btn">Сохранить схему мест</button>
+            </div>
+        </form>
+
+        {% if row_fields %}
+        <table style="margin-top:1rem">
+            <thead><tr><th>Ряд</th><th>Удаление</th></tr></thead>
+            <tbody>
+            {% for item in row_fields %}
+            <tr>
+                <td>Ряд {{ item.number }}</td>
+                <td>
+                    <form method="post" action="{% url 'theater:hall_row_delete' hall.pk item.number %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Удалить ряд {{ item.number }}?')">Удалить ряд</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

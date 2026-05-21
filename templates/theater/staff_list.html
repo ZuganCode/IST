@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Сотрудники{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="toolbar">
+        <h1>Сотрудники театра</h1>
+        <a href="{% url 'theater:staff_create' %}" class="btn">Добавить сотрудника</a>
+    </div>
+    <p class="hint">Каждый сотрудник — это учётная запись в системе с кадровым профилем.</p>
+    <form method="get" class="form-grid" style="grid-template-columns: 1fr 180px auto; max-width: 100%;">
+        <input name="q" value="{{ q }}" placeholder="Поиск по ФИО или логину">
+        <select name="role">
+            <option value="">Все роли</option>
+            {% for value, label in roles.choices %}
+            <option value="{{ value }}" {% if request.GET.role == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn">Найти</button>
+    </form>
+    <table>
+        <thead>
+        <tr><th>ФИО</th><th>Логин</th><th>Роль</th><th>Звание</th><th>Статус</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for u in staff_users %}
+        <tr>
+            <td>{% if u.employee %}{{ u.employee.full_name }}{% else %}—{% endif %}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.role_label }}</td>
+            <td>{% if u.employee %}{{ u.employee.rank.name }}{% else %}—{% endif %}</td>
+            <td>{% if u.is_blocked %}Заблокирован{% elif u.is_active %}Активен{% else %}Неактивен{% endif %}</td>
+            <td class="actions">
+                <a href="{% url 'theater:staff_edit' u.pk %}">Изменить</a>
+                {% if u != request.user %}
+                <form method="post" action="{% url 'theater:staff_delete' u.pk %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Удалить сотрудника?')">Удалить</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">Сотрудники не найдены.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

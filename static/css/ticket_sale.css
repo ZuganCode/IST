@@ -1,0 +1,261 @@
+.ticket-sale-page {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.ticket-sale-header h1 {
+    font-size: 1.75rem;
+    margin: 0 0 .25rem;
+    color: #111;
+}
+
+.ticket-sale-meta {
+    color: #6b7280;
+    font-size: .95rem;
+    margin-bottom: 1.5rem;
+}
+
+.ticket-sale-picker {
+    margin-bottom: 1.5rem;
+}
+
+.ticket-sale-picker select {
+    max-width: 100%;
+    padding: .6rem .8rem;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    font-size: 1rem;
+}
+
+.cinema-hall {
+    background: #f8f9fb;
+    border-radius: 16px;
+    padding: 1.5rem 1rem 2rem;
+    position: relative;
+}
+
+.cinema-screen {
+    text-align: center;
+    margin-bottom: 1.75rem;
+    position: relative;
+}
+
+.cinema-screen::before {
+    content: '';
+    display: block;
+    width: 70%;
+    height: 8px;
+    margin: 0 auto .35rem;
+    border-top: 3px solid #cbd5e1;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.cinema-screen span {
+    font-size: .75rem;
+    letter-spacing: .2em;
+    color: #9ca3af;
+    font-weight: 600;
+}
+
+.cinema-rows {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    align-items: center;
+}
+
+.cinema-row {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-wrap: nowrap;
+}
+
+.cinema-row-num {
+    flex: 0 0 1.5rem;
+    text-align: center;
+    font-size: .75rem;
+    color: #9ca3af;
+    user-select: none;
+}
+
+.cinema-row-seats {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: .35rem;
+    justify-content: center;
+}
+
+.seat-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: .7rem;
+    font-weight: 600;
+    transition: transform .12s, box-shadow .12s;
+    position: relative;
+}
+
+.seat-dot.available {
+    background: #3b82f6;
+    color: #fff;
+}
+
+.seat-dot.available:hover {
+    transform: scale(1.12);
+    box-shadow: 0 2px 8px rgba(59, 130, 246, .45);
+}
+
+.seat-dot.sold {
+    background: #e5e7eb;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.seat-dot.selected {
+    background: #fff;
+    color: #3b82f6;
+    box-shadow: 0 0 0 2px #3b82f6;
+}
+
+.seat-tooltip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: .4rem .65rem;
+    font-size: .8rem;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+    z-index: 10;
+    pointer-events: none;
+    color: #111;
+}
+
+.seat-dot:hover .seat-tooltip {
+    display: block;
+}
+
+.seat-dot.sold .seat-tooltip {
+    display: none;
+}
+
+.ticket-sale-legend {
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+    margin-top: 1.25rem;
+    font-size: .85rem;
+    color: #6b7280;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+.legend-dot.available { background: #3b82f6; }
+.legend-dot.sold { background: #e5e7eb; }
+.legend-dot.selected { background: #fff; box-shadow: 0 0 0 2px #3b82f6; }
+
+.ticket-sale-customer {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.ticket-sale-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid #e5e7eb;
+    padding: .85rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, .08);
+    z-index: 100;
+    transform: translateY(100%);
+    transition: transform .2s;
+}
+
+.ticket-sale-bar.visible {
+    transform: translateY(0);
+}
+
+.ticket-sale-bar-seats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    flex: 1;
+}
+
+.ticket-chip {
+    background: #f3f4f6;
+    border-radius: 10px;
+    padding: .45rem .75rem;
+    font-size: .85rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.ticket-chip button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #9ca3af;
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 0;
+}
+
+.ticket-sale-bar-submit {
+    background: #dc2626;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: .85rem 1.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.ticket-sale-bar-submit:disabled {
+    background: #fca5a5;
+    cursor: not-allowed;
+}
+
+body.has-ticket-bar {
+    padding-bottom: 90px;
+}
+
+@media (max-width: 640px) {
+    .ticket-sale-customer {
+        grid-template-columns: 1fr;
+    }
+    .seat-dot {
+        width: 28px;
+        height: 28px;
+        font-size: .65rem;
+    }
+}

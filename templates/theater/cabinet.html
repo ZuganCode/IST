@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Личный кабинет</h1>
+    {% if employee %}
+    <p><strong>{{ employee.full_name }}</strong> — {{ employee.rank.name }}, {{ employee.category.name }}</p>
+    <p>Голос: {{ employee.voice.name }} | Телефон: {{ employee.phone|default:"—" }}</p>
+    <h2>Мои роли</h2>
+    <table>
+        <thead><tr><th>Спектакль</th><th>Роль</th><th>Дата назначения</th></tr></thead>
+        <tbody>
+        {% for a in assignments %}
+        <tr>
+            <td>{{ a.role.play.title }}</td>
+            <td>{{ a.role.name }}{% if a.role.is_understudy %} (дублёр){% endif %}</td>
+            <td>{{ a.assigned_at|date:"d.m.Y" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">Назначений пока нет.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% if tours %}
+    <h2>Гастроли</h2>
+    <ul>
+        {% for tour in tours %}
+        <li>{{ tour.theater.name }} — {{ tour.start_date|date:"d.m.Y" }} – {{ tour.end_date|date:"d.m.Y" }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% else %}
+    <p>Профиль сотрудника не привязан к учётной записи.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>{{ title }}</h1>
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button type="submit" class="btn">Сохранить</button>
+            <a href="{% url 'theater:play_list' %}" class="btn btn-secondary">К списку</a>
+        </div>
+    </form>
+
+    {% if play %}
+    <hr style="margin:2rem 0;border:none;border-top:1px solid #e5e7eb">
+    <div class="toolbar">
+        <h2>Роли в спектакле</h2>
+        <a href="{% url 'theater:play_role_create' play.pk %}" class="btn">Добавить роль</a>
+    </div>
+    <table>
+        <thead>
+        <tr><th>Название</th><th>Тип</th><th>Дублёр</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for role in roles %}
+        <tr>
+            <td>{{ role.name }}</td>
+            <td>{{ role.role_type.name }}</td>
+            <td>{% if role.is_understudy %}Да{% else %}—{% endif %}</td>
+            <td class="actions">
+                <a href="{% url 'theater:play_role_edit' play.pk role.pk %}">Изменить</a>
+                <form method="post" action="{% url 'theater:play_role_delete' play.pk role.pk %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Удалить роль?')">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">Роли не добавлены. Добавьте роли перед назначением исполнителей.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% elif not play %}
+    <p class="hint" style="margin-top:1rem">После сохранения спектакля вы сможете добавить роли.</p>
+    {% endif %}
+</div>
+{% endblock %}

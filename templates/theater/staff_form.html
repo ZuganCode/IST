@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>{{ title }}</h1>
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+        <fieldset>
+            <legend>Учётная запись</legend>
+            {{ form.username.label_tag }}{{ form.username }}
+            {{ form.email.label_tag }}{{ form.email }}
+            {{ form.role.label_tag }}{{ form.role }}
+            {{ form.password.label_tag }}{{ form.password }}
+            {% if form.password.help_text %}<small>{{ form.password.help_text }}</small>{% endif %}
+            <label>{{ form.is_active }} {{ form.is_active.label }}</label>
+            <label>{{ form.is_blocked }} {{ form.is_blocked.label }}</label>
+        </fieldset>
+        <fieldset>
+            <legend>Кадровые данные</legend>
+            {{ form.last_name.label_tag }}{{ form.last_name }}
+            {{ form.first_name.label_tag }}{{ form.first_name }}
+            {{ form.middle_name.label_tag }}{{ form.middle_name }}
+            {{ form.gender.label_tag }}{{ form.gender }}
+            {{ form.rank.label_tag }}{{ form.rank }}
+            {{ form.category.label_tag }}{{ form.category }}
+            {{ form.voice.label_tag }}{{ form.voice }}
+            {{ form.birth_date.label_tag }}{{ form.birth_date }}
+            {{ form.height.label_tag }}{{ form.height }}
+            {{ form.phone.label_tag }}{{ form.phone }}
+        </fieldset>
+        {% if form.errors %}
+        <ul class="message error">
+            {% for field, errors in form.errors.items %}
+            {% for error in errors %}<li>{{ field }}: {{ error }}</li>{% endfor %}
+            {% endfor %}
+        </ul>
+        {% endif %}
+        <div class="actions">
+            <button type="submit" class="btn">Сохранить</button>
+            <a href="{% url 'theater:staff_list' %}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Билеты проданы{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Продажа завершена</h1>
+    <p>Продано билетов: <strong>{{ tickets|length }}</strong>, на сумму <strong>{{ total }} ₽</strong></p>
+
+    <p class="hint">Скачайте PDF для каждого места или все билеты одним архивом.</p>
+
+    <div class="actions" style="margin-bottom:1.5rem">
+        <a class="btn" href="{% url 'theater:tickets_pdf_all' %}?ids={{ request.GET.ids }}">
+            Скачать все (ZIP)
+        </a>
+        <a class="btn btn-secondary" href="{% url 'theater:ticket_sale' %}">Новая продажа</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>№</th>
+            <th>Спектакль</th>
+            <th>Место</th>
+            <th>Цена</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for t in tickets %}
+        <tr>
+            <td>{{ t.pk }}</td>
+            <td>{{ t.performance.play.title }}</td>
+            <td>ряд {{ t.hall_seat.row.number }}, место {{ t.hall_seat.seat.number }}</td>
+            <td>{{ t.price }} ₽</td>
+            <td>
+                <a class="btn" href="{% url 'theater:ticket_pdf' t.pk %}" target="_blank">
+                    PDF билета
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Жанры{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="toolbar">
+        <h1>Жанры спектаклей</h1>
+        <a href="{% url 'theater:genre_create' %}" class="btn">Добавить</a>
+    </div>
+    <table>
+        <thead><tr><th>Название</th><th></th></tr></thead>
+        <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td class="actions">
+                <a href="{% url 'theater:genre_edit' item.pk %}">Изменить</a>
+                <form method="post" action="{% url 'theater:genre_delete' item.pk %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Удалить?')">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="2">Жанры не добавлены.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Продажа билетов{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/static/css/ticket_sale.css">{% endblock %}
+{% block content %}
+<div class="ticket-sale-page card" style="box-shadow:none;border:none;background:transparent;padding:0">
+    <div class="ticket-sale-header">
+        <h1>{% if selected_performance %}{{ selected_performance.play.title }}{% else %}Продажа билетов{% endif %}</h1>
+        {% if selected_performance %}
+        <p class="ticket-sale-meta">
+            {{ selected_performance.date|date:"d.m.Y" }}, {{ selected_performance.time|time:"H:i" }} · {{ selected_performance.hall.name }}
+            · {{ selected_performance.ticket_price }} ₽ за место
+        </p>
+        {% endif %}
+    </div>
+
+    <form method="get" class="ticket-sale-picker">
+        <select name="performance" onchange="this.form.submit()">
+            <option value="">— выберите сеанс —</option>
+            {% for p in form.fields.performance.queryset %}
+            <option value="{{ p.pk }}" {% if selected_performance and selected_performance.pk == p.pk %}selected{% endif %}>
+                {{ p.play.title }} — {{ p.date|date:"d.m.Y" }} {{ p.time|time:"H:i" }} ({{ p.hall.name }})
+            </option>
+            {% endfor %}
+        </select>
+    </form>
+
+    {% if selected_performance %}
+    <form method="post" id="ticket-sale-form" class="ticket-sale-form" data-price="{{ selected_performance.ticket_price }}">
+        {% csrf_token %}
+        <input type="hidden" name="performance" value="{{ selected_performance.pk }}">
+
+        <div class="cinema-hall">
+            <div class="cinema-screen"><span>СЦЕНА</span></div>
+            <div class="cinema-rows">
+                {% for row in seat_map %}
+                <div class="cinema-row">
+                    <span class="cinema-row-num">{{ row.number }}</span>
+                    <div class="cinema-row-seats">
+                        {% for seat in row.seats %}
+                        <button
+                            type="button"
+                            class="seat-dot {{ seat.status }}"
+                            data-id="{{ seat.id }}"
+                            data-row="{{ row.number }}"
+                            data-seat="{{ seat.number }}"
+                            {% if seat.status == 'sold' %}disabled{% endif %}
+                        >
+                            {{ seat.number }}
+                            {% if seat.status == 'available' %}
+                            <span class="seat-tooltip">ряд {{ row.number }}, место {{ seat.number }} / {{ selected_performance.ticket_price }} ₽</span>
+                            {% endif %}
+                        </button>
+                        {% endfor %}
+                    </div>
+                    <span class="cinema-row-num">{{ row.number }}</span>
+                </div>
+                {% empty %}
+                <p>В этом зале нет мест.</p>
+                {% endfor %}
+            </div>
+            <div class="ticket-sale-legend">
+                <span class="legend-item"><span class="legend-dot available"></span> Свободно</span>
+                <span class="legend-item"><span class="legend-dot sold"></span> Занято</span>
+                <span class="legend-item"><span class="legend-dot selected"></span> Выбрано</span>
+            </div>
+        </div>
+
+        <div class="ticket-sale-customer">
+            <div>
+                <label>Фамилия покупателя</label>
+                <input name="customer_last_name" class="form-control">
+            </div>
+            <div>
+                <label>Имя покупателя</label>
+                <input name="customer_first_name">
+            </div>
+            <div style="grid-column:1/-1">
+                <label>Абонемент (скидка)</label>
+                <select name="subscription">
+                    <option value="">Без абонемента</option>
+                    {% for s in form.fields.subscription.queryset %}
+                    <option value="{{ s.pk }}">{{ s.customer }} (до {{ s.expires_at|date:"d.m.Y" }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </form>
+
+    <div id="ticket-sale-bar" class="ticket-sale-bar">
+        <div id="bar-seats" class="ticket-sale-bar-seats"></div>
+        <button type="submit" form="ticket-sale-form" id="bar-submit" class="ticket-sale-bar-submit" disabled>
+            Выберите места
+        </button>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+{% block extra_js %}
+{% if selected_performance %}<script src="/static/js/ticket_sale.js"></script>{% endif %}
+{% endblock %}

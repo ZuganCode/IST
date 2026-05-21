@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>{{ title }}</h1>
+    <p class="hint">Спектакль: <strong>{{ play.title }}</strong></p>
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button type="submit" class="btn">Сохранить</button>
+            {% if next == 'assignments' %}
+            <a href="{% url 'theater:assignment_list' %}?play={{ play.pk }}" class="btn btn-secondary">Отмена</a>
+            {% else %}
+            <a href="{% url 'theater:play_edit' play.pk %}" class="btn btn-secondary">Отмена</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+{% endblock %}

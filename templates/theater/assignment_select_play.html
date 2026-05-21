@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Выбор спектакля{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Назначение роли — выберите спектакль</h1>
+    <ul>
+        {% for play in plays %}
+        <li><a href="{% url 'theater:assignment_create' %}?play={{ play.pk }}">{{ play.title }}</a></li>
+        {% empty %}
+        <li>Спектакли не найдены.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

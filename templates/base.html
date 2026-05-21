@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ИСТ{% endblock %} — Информационная система театра</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+<header class="site-header">
+    <div class="brand">
+        <span class="logo">🎭</span>
+        <div>
+            <strong>ИСТ</strong>
+            <small>Информационная система театра</small>
+        </div>
+    </div>
+    {% if user.is_authenticated %}
+    <nav class="main-nav">
+        {% for item in nav_items %}
+        <a href="{% url item.url %}" class="{% if request.resolver_match.view_name == item.url %}active{% endif %}">{{ item.label }}</a>
+        {% endfor %}
+    </nav>
+    <div class="user-panel">
+        <span>{{ user.get_full_name|default:user.username }} ({{ current_user_role }})</span>
+        <a class="btn btn-outline" href="{% url 'accounts:logout' %}">Выход</a>
+    </div>
+    {% endif %}
+</header>
+
+<main class="content">
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li class="message {{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <span>© 2026 ИСТ — Информационная система театра</span>
+    <span>v{{ system_version }}</span>
+    <span>Техподдержка: support@theater.local</span>
+</footer>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

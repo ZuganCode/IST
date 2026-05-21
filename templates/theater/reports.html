@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Отчёты{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Отчёты (PDF)</h1>
+    <form method="get" class="form-grid">
+        {{ form.as_p }}
+    </form>
+    <div class="actions" style="margin-top:1rem">
+        <a class="btn" href="{% url 'theater:report_download' 'schedule' %}?{{ request.GET.urlencode }}">Расписание</a>
+        <a class="btn" href="{% url 'theater:report_download' 'workload' %}">Загруженность актёров</a>
+        <a class="btn" href="{% url 'theater:report_download' 'attendance' %}?{{ request.GET.urlencode }}">Посещаемость</a>
+        <a class="btn" href="{% url 'theater:report_download' 'sales' %}?{{ request.GET.urlencode }}">Доходы</a>
+        <a class="btn" href="{% url 'theater:report_download' 'cast' %}?{{ request.GET.urlencode }}">Исполнители</a>
+    </div>
+</div>
+{% endblock %}

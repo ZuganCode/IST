@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Сеансы{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="toolbar">
+        <h1>Сеансы</h1>
+        <a href="{% url 'theater:performance_create' %}" class="btn">Новый сеанс</a>
+    </div>
+    <table>
+        <thead><tr><th>Спектакль</th><th>Дата</th><th>Время</th><th>Зал</th><th>Цена</th></tr></thead>
+        <tbody>
+        {% for p in performances %}
+        <tr>
+            <td>{{ p.play.title }}</td>
+            <td>{{ p.date|date:"d.m.Y" }}</td>
+            <td>{{ p.time|time:"H:i" }}</td>
+            <td>{{ p.hall.name }}</td>
+            <td>{{ p.ticket_price }} ₽</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

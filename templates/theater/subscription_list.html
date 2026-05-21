@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Абонементы{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="toolbar">
+        <h1>Абонементы</h1>
+        <a href="{% url 'theater:subscription_create' %}" class="btn">Оформить</a>
+    </div>
+    <table>
+        <thead><tr><th>Покупатель</th><th>Выпуск</th><th>Действует до</th><th>Скидка</th></tr></thead>
+        <tbody>
+        {% for s in subscriptions %}
+        <tr>
+            <td>{{ s.customer }}</td>
+            <td>{{ s.issued_at|date:"d.m.Y" }}</td>
+            <td>{{ s.expires_at|date:"d.m.Y" }}</td>
+            <td>{{ s.discount_percent }}%</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

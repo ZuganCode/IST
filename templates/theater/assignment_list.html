@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Назначение ролей{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="toolbar">
+        <h1>Назначение ролей</h1>
+        <a href="{% url 'theater:assignment_create' %}" class="btn">Назначить исполнителя</a>
+    </div>
+
+    <form method="get" class="form-grid" style="grid-template-columns:1fr auto;max-width:480px;margin-bottom:1.5rem">
+        <select name="play" onchange="this.form.submit()">
+            <option value="">— все спектакли —</option>
+            {% for p in plays %}
+            <option value="{{ p.pk }}" {% if play and play.pk == p.pk %}selected{% endif %}>{{ p.title }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-secondary">Показать</button>
+    </form>
+
+    {% if play %}
+    <section style="margin-bottom:2rem">
+        <div class="toolbar">
+            <h2>Роли: {{ play.title }}</h2>
+            <a href="{% url 'theater:play_role_create' play.pk %}?next=assignments" class="btn">Добавить роль</a>
+        </div>
+        <table>
+            <thead><tr><th>Роль</th><th>Тип</th><th>Дублёр</th><th></th></tr></thead>
+            <tbody>
+            {% for role in roles %}
+            <tr>
+                <td>{{ role.name }}</td>
+                <td>{{ role.role_type.name }}</td>
+                <td>{% if role.is_understudy %}Да{% else %}—{% endif %}</td>
+                <td class="actions">
+                    <a href="{% url 'theater:play_role_edit' play.pk role.pk %}?next=assignments">Изменить</a>
+                    <form method="post" action="{% url 'theater:play_role_delete' play.pk role.pk %}" style="display:inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Удалить?')">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">Сначала добавьте роли для этого спектакля.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <p style="margin-top:1rem">
+            <a href="{% url 'theater:assignment_create' %}?play={{ play.pk }}" class="btn">Назначить сотрудника на роль</a>
+        </p>
+    </section>
+    {% endif %}
+
+    <h2>Назначения{% if play %} — {{ play.title }}{% endif %}</h2>
+    <table>
+        <thead><tr><th>Спектакль</th><th>Роль</th><th>Сотрудник</th><th>Дата</th></tr></thead>
+        <tbody>
+        {% for a in assignments %}
+        <tr>
+            <td>{{ a.role.play.title }}</td>
+            <td>{{ a.role.name }}</td>
+            <td>{{ a.employee.full_name }}</td>
+            <td>{{ a.assigned_at|date:"d.m.Y" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">Назначений нет.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
